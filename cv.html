@@ -179,7 +179,7 @@
 </head>
 <body>
 <nav class="cv-bar">
-  <a href="index.html">&larr; Back to site</a>
+  <span><a href="index.html">&larr; Back to site</a> &nbsp;&middot;&nbsp; <a href="work.html">Work</a> &nbsp;&middot;&nbsp; <a href="services.html">Services</a></span>
   <a href="cv.pdf" download="Ruben_Vermaak_CV.pdf">Download PDF</a>
 </nav>
 
@@ -247,32 +247,43 @@
      SELECTED PROJECTS
 ═════════════════════════════════════════════════════════ -->
 <div class="section-head" id="archive">Selected Projects</div>
+<!-- YouTube pipeline -->
+<div class="no-break">
+  <div class="proj-name">YouTube Analytics Pipeline</div>
+  <div class="proj-tech">GCP · BigQuery · dbt · Looker Studio</div>
+  <ul class="cv-list">
+    <li>Built a pipeline that loads YouTube channel data into BigQuery, models it with dbt and feeds a Looker Studio dashboard that updates itself.</li>
+    <li>Running since May 2026 for about $5 to $8 a month in cloud costs.</li>
+  </ul>
+</div>
+
 <div class="no-break">
   <div class="proj-name"><a href="https://github.com/Rpvermaak/fuel-viability-predictor">Forecourt Scout: Petrol Station Site Scoring</a></div>
   <div class="proj-tech">Python · GeoPandas · OpenStreetMap · Streamlit · Stats SA Census</div>
   <ul class="cv-list">
     <li>Built a CLI and Streamlit app that scores any address 0 to 100 on a six-factor weighted model (road type, competition, demographics, commercial density), using only OpenStreetMap and Stats SA Census 2022 data.</li>
-    <li>Built for a prospective client's question; the engagement didn't go ahead, so the tool and methodology are open source.</li>
+    <li>Built pro bono for a prospective client. It was not adopted, so the tool and methodology are now open source.</li>
   </ul>
 </div>
 
+<!-- Instagram audit pipeline -->
 <div class="no-break">
-  <div class="proj-name">KarmicSteps Research Agent</div>
-  <div class="proj-tech">Python · Claude API · Instagram Graph API · YouTube Data API · Apify</div>
+  <div class="proj-name"><a href="services.html#proof">Instagram Audit Pipeline</a></div>
+  <div class="proj-tech">Python · Instagram Graph API · Statistical Testing · Sentiment Analysis</div>
   <ul class="cv-list">
-    <li>Automated weekly cross-platform reports for KarmicSteps, my travel channel, pulling Instagram, YouTube and Apify data and using the Claude API to write the report.</li>
+    <li>Built a pipeline that pulls an account's posts, insights and comments through the Instagram Graph API and tests what drives engagement, so findings are checked statistically instead of read off a chart.</li>
+    <li>First client audit (unpaid): ruled out two wrong explanations for an engagement drop and found the real cause, a shift in format mix away from carousels.</li>
   </ul>
 </div>
-
 
 <!-- VeldSentry -->
 <div class="no-break">
   <div class="proj-name"><a href="https://github.com/Rpvermaak/sifra-potato-yield-analysis">VeldSentry: Crop Health Monitoring Pipeline</a></div>
   <div class="proj-tech">Python · Google Earth Engine · GeoPandas · Streamlit · Sentinel-2 · Docker</div>
   <ul class="cv-list">
-    <li>Built an end-to-end monitoring pipeline on data from a real potato farm in South Africa's Soutpansberg region, after a complete 2024 crop failure, pulling Sentinel-2 NDVI satellite data via Google Earth Engine and NASA POWER weather data to model soil moisture across 50 fields daily.</li>
+    <li>A self-initiated prototype, not used by a client. Built an end-to-end monitoring pipeline on data from a real potato farm in South Africa's Soutpansberg region, after a complete 2024 crop failure, pulling Sentinel-2 NDVI satellite data via Google Earth Engine and NASA POWER weather data to model soil moisture across 50 fields daily.</li>
     <li>Analysed 3 years of NDVI time-series data, pinpointing the microclimate difference responsible for the crop failure and translating raw satellite signals into a concrete agronomic insight.</li>
-    <li>Delivered a production-ready Streamlit dashboard with satellite maps, alert logs, automated PDF reports, and an SMS alert system via Africa's Talking API.</li>
+    <li>Built a Streamlit dashboard with satellite maps, alert logs, automated PDF reports, and an SMS alert system via Africa's Talking API.</li>
   </ul>
 </div>
 
@@ -283,6 +294,14 @@
   <ul class="cv-list">
     <li>Scraped 685 live property listings, cleaned and deduplicated across 22 scrape files, and extracted square-metre data from unstructured listing text via regex, producing a clean, analysis-ready dataset from raw web data.</li>
     <li>Trained a Random Forest model with log-target transformation and suburb-level location encoding achieving <strong>R² = 0.45</strong> on real regional data, deployed as a Streamlit app serving instant predicted market valuations.</li>
+  </ul>
+</div>
+
+<div class="no-break">
+  <div class="proj-name">KarmicSteps Research Agent</div>
+  <div class="proj-tech">Python · Claude API · Instagram Graph API · YouTube Data API · Apify</div>
+  <ul class="cv-list">
+    <li>Automated weekly cross-platform reports for KarmicSteps, my travel channel, pulling Instagram, YouTube and Apify data and using the Claude API to write the report.</li>
   </ul>
 </div>
 

@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Ruben Vermaak | Data & AI Tooling for Small Businesses</title>
-  <meta name="description" content="I build data pipelines, LLM-powered tools, and applied analytics systems for small businesses and independent clients. Python · Claude API · Satellite data. Based in South Korea." />
+  <title>Ruben Vermaak | Data Pipelines and Dashboards for Small Businesses</title>
+  <meta name="description" content="I build data pipelines, automations and dashboards for small businesses that copy numbers between tools by hand, and explain the results in plain language. Remote, from South Korea." />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Ruben Vermaak | LLM pipelines and applied analytics" />
-  <meta property="og:description" content="Turn your numbers into a to-do list. Instagram audits for creators, and data and automation help for small businesses." />
+  <meta property="og:title" content="Ruben Vermaak | Data pipelines and dashboards for small businesses" />
+  <meta property="og:description" content="Stop copying numbers between tools by hand. Automated data pipelines, Looker Studio dashboards and plain-language results." />
   <meta property="og:url" content="https://rpvermaak.github.io/rubenvermaak.github.io/" />
   <meta property="og:image" content="https://rpvermaak.github.io/rubenvermaak.github.io/assets/img/ruben.jpg" />
   <meta name="twitter:card" content="summary" />
@@ -796,6 +796,11 @@
       opacity: 1;
       transform: translateY(0);
     }
+    .tools-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; align-items: center; }
+    .tools-row span.tl { font-size: 0.8rem; color: var(--text-muted); margin-right: 6px; }
+    .tool-chip { font-size: 0.8rem; color: var(--text-secondary); border: 1px solid var(--navy-border); border-radius: 20px; padding: 4px 12px; }
+    .trust-line { font-size: 0.85rem; color: var(--text-muted); margin-top: 14px; }
+    .cf select { width: 100%; padding: 12px 14px; background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: 8px; color: var(--text-primary); font: inherit; font-size: 1rem; }
   </style>
 </head>
 <body>
@@ -812,11 +817,11 @@
       </button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#projects">Work</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="work.html">Work</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="services.html">Instagram Audit &rarr;</a></li>
+        <li><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0VzdYB1tqKXj6paAX-u1QIAx8Y3hxgGTuHrplyN_dehkcVpIkYGjhqCzauMNU7ZXeZgnB-B2Yg" target="_blank" rel="noopener">Book a free call &rarr;</a></li>
       </ul>
     </div>
   </nav>
@@ -829,21 +834,26 @@
     <div class="container">
       <div class="hero-content">
 
-        <p class="hero-eyebrow">Ruben Vermaak &nbsp;&middot;&nbsp; LLM pipelines and applied analytics</p>
+        <p class="hero-eyebrow">Ruben Vermaak &nbsp;&middot;&nbsp; Data pipelines and dashboards for small businesses</p>
 
         <h1 class="hero-name hero-headline">
-          Turn your numbers into a <span class="accent">to-do list</span>.
+          Stop copying numbers <span class="accent">between tools by hand</span>.
         </h1>
 
         <p class="hero-bio">
-          I build data pipelines and AI tools that show creators and small businesses what is
-          working, what isn't, and what to do next.
+          I build data pipelines, automations and dashboards for small businesses, so your numbers
+          move and update on their own. Then I explain what they mean in plain language.
         </p>
 
         <div class="hero-ctas">
-          <a href="services.html" class="btn btn-primary">Get an Instagram audit</a>
-          <a href="#business" class="btn btn-outline">Help for small businesses</a>
+          <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0VzdYB1tqKXj6paAX-u1QIAx8Y3hxgGTuHrplyN_dehkcVpIkYGjhqCzauMNU7ZXeZgnB-B2Yg" target="_blank" rel="noopener" class="btn btn-primary">Book a free 20-minute call</a>
+          <a href="services.html" class="btn btn-outline">See services and prices</a>
         </div>
+        <div class="tools-row">
+          <span class="tl">Built with</span>
+          <span class="tool-chip">Google Cloud</span><span class="tool-chip">BigQuery</span><span class="tool-chip">dbt</span><span class="tool-chip">Looker Studio</span><span class="tool-chip">Python</span><span class="tool-chip">Google Sheets</span>
+        </div>
+        <p class="trust-line">Google Advanced Data Analytics certified &nbsp;&middot;&nbsp; Former small-business owner &nbsp;&middot;&nbsp; Remote, from South Korea</p>
 
       </div>
     </div>
@@ -865,37 +875,30 @@
       <p class="section-label reveal">Services</p>
       <h2 class="section-title reveal">What I can do for you</h2>
       <div class="offer-grid">
-
+        <div class="offer-card reveal">
+          <span class="offer-for">Automation</span>
+          <h3>Automated data pipeline</h3>
+          <p>Your numbers move between your tools on their own, on a schedule, with no copying and pasting.</p>
+          <p class="offer-price">Starting at $75</p>
+          <a href="services.html#services" class="btn btn-primary">See what's included</a>
+        </div>
+        <div class="offer-card reveal" id="business">
+          <span class="offer-for">Reporting</span>
+          <h3>Looker Studio dashboard</h3>
+          <p>One live view of the numbers that matter to your business, which updates itself.</p>
+          <p class="offer-price">Starting at $35</p>
+          <a href="services.html#services" class="btn btn-outline">See what's included</a>
+        </div>
         <div class="offer-card reveal">
           <span class="offer-for">For creators</span>
-          <h3>Make sense of your Instagram numbers</h3>
-          <p>
-            Find out what is really driving your engagement, what to post more of, and the honest
-            numbers brands look for before they pay you. Plain English, no code.
-          </p>
-          <p class="offer-price">Audits from $97</p>
-          <a href="services.html" class="btn btn-primary">See the creator audit</a>
+          <h3>Instagram audit</h3>
+          <p>Find out what is driving your reach and engagement, and what to post more of.</p>
+          <p class="offer-price">Starting at $97</p>
+          <a href="creators.html" class="btn btn-outline">See audit details</a>
         </div>
-
-        <div class="offer-card reveal" id="business">
-          <span class="offer-for">For small businesses</span>
-          <h3>Stop rebuilding the same report every week</h3>
-          <ul class="offer-list">
-            <li><strong>Clean up and fix:</strong> messy spreadsheets and broken reports, sorted once.</li>
-            <li><strong>Dashboards:</strong> reports that update themselves, in Looker Studio or Tableau.</li>
-            <li><strong>Automation:</strong> LLM pipelines and agents that take repetitive work off your plate.</li>
-          </ul>
-          <p class="offer-price">Fixed quote after a short call</p>
-          <a href="#contact" class="btn btn-outline">Tell me what's slowing you down</a>
-        </div>
-
       </div>
     </div>
   </section>
-
-
-
-
 
   <!-- ============================================================
        PROJECTS
@@ -911,7 +914,30 @@
       <div class="projects-grid">
 
         <div class="project-card reveal">
-          <span class="offer-for">Creator audit &middot; anonymized client</span>
+          <span class="offer-for">Data pipeline &middot; my own channel</span>
+          <h3 class="project-title">YouTube analytics pipeline</h3>
+          <p class="project-description">
+            <strong>The question:</strong> Can a channel's numbers land in one dashboard on their own, for a few dollars a month?<br><br>
+            <strong>What I built:</strong> A pipeline on Google Cloud that loads YouTube channel data into BigQuery, models it with dbt and feeds a Looker Studio dashboard that updates itself. It has been running since May 2026 for about $5 to $8 a month.<br><br>
+            <strong>What it means for you:</strong> No more copying numbers into a spreadsheet every week, and no expensive software to pay for.
+          </p>
+          <div class="project-tags"><span class="project-tag">GCP</span><span class="project-tag">BigQuery</span><span class="project-tag">dbt</span><span class="project-tag">Looker Studio</span></div>
+        </div>
+
+        <div class="project-card reveal">
+          <span class="offer-for">Open-source tool &middot; pro bono</span>
+          <h3 class="project-title">Forecourt Scout</h3>
+          <p class="project-description">
+            <strong>The question:</strong> Is this address a good site for a petrol station?<br><br>
+            <strong>What I built:</strong> A tool that scores any address from 0 to 100 on six weighted factors, such as road type, competition and demographics, using only open data from OpenStreetMap and the Stats SA Census 2022. I built it pro bono for a prospective client. It wasn't adopted, so the tool is now open source.<br><br>
+            <strong>What it means for you:</strong> A first screen in minutes, before paying for traffic surveys or market studies.
+          </p>
+          <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">GeoPandas</span><span class="project-tag">OpenStreetMap</span><span class="project-tag">Streamlit</span></div>
+          <a href="https://github.com/Rpvermaak/fuel-viability-predictor" target="_blank" rel="noopener" class="project-cta">View on GitHub <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+
+        <div class="project-card reveal">
+          <span class="offer-for">Instagram audit pipeline &middot; first client, unpaid</span>
           <h3 class="project-title">Instagram engagement case study</h3>
           <p class="project-description">
             <strong>The question:</strong> Why did a travel and lifestyle creator's engagement drop?<br><br>
@@ -919,22 +945,11 @@
             <strong>What it means for you:</strong> The real cause was a shift in format mix: carousels fell from about a third of posts to under 10%. One clear fix, instead of guesswork.
           </p>
           <div class="project-tags"><span class="project-tag">Instagram</span><span class="project-tag">Statistical testing</span><span class="project-tag">Plain-English report</span></div>
-          <a href="services.html#case-study" class="project-cta">Read the case study <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="creators.html#case-study" class="project-cta">Read the case study <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </div>
 
         <div class="project-card reveal">
-          <span class="offer-for">LLM pipeline &middot; my own channel</span>
-          <h3 class="project-title">KarmicSteps Research Agent</h3>
-          <p class="project-description">
-            <strong>The question:</strong> Can a weekly cross-platform report write itself?<br><br>
-            <strong>What I built:</strong> A Python pipeline that pulls data from the Instagram Graph API, the YouTube Data API and Apify, then uses the Claude API to write a weekly report for KarmicSteps, the travel channel I run with my partner.<br><br>
-            <strong>What it means for you:</strong> The same approach can replace the report someone in your business rebuilds by hand every week.
-          </p>
-          <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Claude API</span><span class="project-tag">Instagram Graph API</span><span class="project-tag">YouTube Data API</span><span class="project-tag">Apify</span></div>
-        </div>
-
-        <div class="project-card reveal">
-          <span class="offer-for">Monitoring pipeline &middot; real farm data</span>
+          <span class="offer-for">Self-built prototype &middot; real farm data</span>
           <h3 class="project-title">VeldSentry</h3>
           <p class="project-description">
             <strong>The question:</strong> Could a potato farm get an early warning before a crop fails?<br><br>
@@ -944,23 +959,10 @@
           <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Google Earth Engine</span><span class="project-tag">Streamlit</span><span class="project-tag">Sentinel-2</span><span class="project-tag">SMS alerts</span></div>
           <a href="https://github.com/Rpvermaak/sifra-potato-yield-analysis" target="_blank" rel="noopener" class="project-cta">View on GitHub <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </div>
-
-        <div class="project-card reveal">
-          <span class="offer-for">Open-source tool</span>
-          <h3 class="project-title">Forecourt Scout</h3>
-          <p class="project-description">
-            <strong>The question:</strong> Is this address a good site for a petrol station?<br><br>
-            <strong>What I built:</strong> A tool that scores any address from 0 to 100 on six weighted factors, such as road type, competition and demographics, using only open data from OpenStreetMap and the Stats SA Census 2022. I built it for a prospective client's question. The engagement didn't go ahead, so the tool is now open source.<br><br>
-            <strong>What it means for you:</strong> A first screen in minutes, before paying for traffic surveys or market studies.
-          </p>
-          <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">GeoPandas</span><span class="project-tag">OpenStreetMap</span><span class="project-tag">Streamlit</span></div>
-          <a href="https://github.com/Rpvermaak/fuel-viability-predictor" target="_blank" rel="noopener" class="project-cta">View on GitHub <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-        </div>
-
-      </div>
+</div>
 
       <div class="more-projects reveal">
-        <a href="cv.html#archive">More projects and full background &nbsp;&rarr;</a>
+        <a href="work.html">Full case studies &nbsp;&rarr;</a> &nbsp;&nbsp; <a href="cv.html#archive">Full background and CV &nbsp;&rarr;</a>
       </div>
 
     </div>
@@ -1020,15 +1022,24 @@
         <p class="section-label reveal">Contact</p>
         <h2 class="section-title reveal">Let's talk about your numbers</h2>
         <p class="section-subtitle reveal">
-          Send me your Instagram handle or a short note about your business, and the one thing you
-          want to understand or stop doing by hand. I'll reply with next steps.
+          <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0VzdYB1tqKXj6paAX-u1QIAx8Y3hxgGTuHrplyN_dehkcVpIkYGjhqCzauMNU7ZXeZgnB-B2Yg" target="_blank" rel="noopener">Book a free 20-minute call</a>, or tell me the one thing you copy between tools by hand.
+          I'll reply by email with next steps.
         </p>
 
         <form class="cf reveal" action="https://formspree.io/f/xjywwlkw" method="POST">
           <input type="hidden" name="_subject" value="New inquiry from the website" />
           <label>Name<input type="text" name="name" autocomplete="name" required /></label>
           <label>Email<input type="email" name="email" autocomplete="email" required /></label>
-          <label>Instagram handle or business<input type="text" name="handle_or_business" /></label>
+          <label>What do you need?
+            <select name="service">
+              <option>A free 20-minute call</option>
+              <option>Automated data pipeline</option>
+              <option>Looker Studio dashboard</option>
+              <option>Instagram audit</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label>Business or Instagram handle<input type="text" name="handle_or_business" /></label>
           <label>What do you want to understand or stop doing by hand?<textarea name="message" required></textarea></label>
           <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" class="btn btn-primary">Send</button>
@@ -1045,6 +1056,10 @@
             GitHub
           </a>
 
+          <a href="https://www.upwork.com/freelancers/~01f9b386a092ba543d" target="_blank" rel="noopener" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Upwork
+          </a>
           <a href="https://www.linkedin.com/in/ruben-vermaak-data" target="_blank" rel="noopener" class="contact-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
@@ -1076,6 +1091,9 @@
       <p>
         <a href="#hero">Ruben Vermaak</a>
         &copy; <span id="year"></span>
+        &nbsp;&middot;&nbsp; <a href="services.html">Services</a>
+        &nbsp;&middot;&nbsp; <a href="work.html">Work</a>
+        &nbsp;&middot;&nbsp; <a href="creators.html">For creators</a>
         &nbsp;&middot;&nbsp; <a href="cv.html">Background and CV</a>
         &nbsp;&middot;&nbsp; <a href="privacy-policy.html">Privacy</a>
         &nbsp;&middot;&nbsp; <a href="terms-of-service.html">Terms</a>
@@ -1170,6 +1188,14 @@
           })
           .catch(function () { status.textContent = 'Something went wrong. Please email me instead.'; })
           .finally(function () { btn.disabled = false; });
+      });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('[data-call]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var sel = document.querySelector('form.cf select');
+        if (sel) sel.value = 'A free 20-minute call';
       });
     });
   </script>
