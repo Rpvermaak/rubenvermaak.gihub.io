@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Work and Case Studies | Ruben Vermaak</title>
+  <meta name="description" content="Case studies of data pipelines, dashboards and analysis tools by Ruben Vermaak: the problem, what was built, the result and its honest status." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Work and case studies | Ruben Vermaak" />
+  <meta property="og:description" content="Data pipelines, dashboards and analysis tools, described honestly." />
+  <meta property="og:url" content="https://rpvermaak.github.io/rubenvermaak.github.io/work.html" />
+  <meta property="og:image" content="https://rpvermaak.github.io/rubenvermaak.github.io/assets/img/ruben.jpg" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy:          #0a1628;
+      --navy-mid:      #0f2040;
+      --navy-card:     #142238;
+      --navy-border:   #1e3355;
+      --accent:        #00b4d8;
+      --accent-dark:   #0089a7;
+      --text-primary:  #e2e8f0;
+      --text-secondary:#94a3b8;
+      --text-muted:    #64748b;
+      --font-heading:  'Space Grotesk', sans-serif;
+      --font-body:     'Inter', sans-serif;
+      --radius:        12px;
+      --transition:    0.28s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul { list-style: none; }
+
+    .container { width: 90%; max-width: 1100px; margin: 0 auto; }
+    .section { padding: 96px 0; }
+
+    .section-label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin-bottom: 60px;
+      font-size: 1rem;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 0;
+      background: rgba(10, 22, 40, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition), padding var(--transition), background var(--transition);
+    }
+    nav.scrolled { padding: 13px 0; border-color: var(--navy-border); background: rgba(10, 22, 40, 0.96); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--text-primary); letter-spacing: 0.03em; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 38px; }
+    .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); transition: color var(--transition); letter-spacing: 0.02em; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: transform var(--transition), opacity var(--transition); }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 740px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; width: 100%;
+        flex-direction: column; gap: 0; background: var(--navy-mid); border-top: 1px solid var(--navy-border);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 16px 24px; border-bottom: 1px solid var(--navy-border); font-size: 1rem; width: 100%; }
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 8px;
+      font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em;
+      cursor: pointer; transition: all var(--transition); text-decoration: none !important;
+    }
+    .btn-primary { background: var(--accent); color: var(--navy); border: 2px solid var(--accent); }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,180,216,0.28); }
+    .btn-outline { background: transparent; color: var(--text-primary); border: 2px solid var(--navy-border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* HEADER / PAGE HERO (compact, not full-viewport like the CV page) */
+    .page-hero { padding: 168px 0 80px; position: relative; overflow: hidden; }
+    .page-hero::before {
+      content: ''; position: absolute; top: -25%; right: -18%; width: 640px; height: 640px;
+      background: radial-gradient(circle, rgba(0,180,216,0.09) 0%, transparent 68%); pointer-events: none;
+    }
+    .page-hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .page-hero h1 {
+      font-family: var(--font-heading); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700;
+      line-height: 1.12; margin-bottom: 20px; color: var(--text-primary);
+    }
+    .page-hero h1 .accent { color: var(--accent); }
+    .page-hero p.lede { font-size: clamp(1rem, 1.8vw, 1.1rem); color: var(--text-secondary); max-width: 620px; margin-bottom: 34px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    /* PRICING */
+    .pricing { background: var(--navy-mid); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-bottom: 40px; }
+    .price-card {
+      background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: var(--radius);
+      padding: 36px 32px; position: relative; overflow: hidden; transition: border-color var(--transition), transform var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .price-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--transition);
+    }
+    .price-card:hover { border-color: rgba(0,180,216,0.4); transform: translateY(-4px); }
+    .price-card:hover::before { transform: scaleX(1); }
+    .price-card.featured { border-color: rgba(0,180,216,0.45); }
+    .price-card.featured::before { transform: scaleX(1); }
+    .price-tag {
+      display: inline-block; font-family: var(--font-heading); font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+      background: rgba(0,180,216,0.12); border: 1px solid rgba(0,180,216,0.25);
+      padding: 5px 12px; border-radius: 20px; margin-bottom: 18px;
+    }
+    .price-name { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; color: var(--text-primary); }
+    .price-amount { font-family: var(--font-heading); font-size: 2.4rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .price-amount span { font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+    .price-note { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 26px; }
+    .price-features { display: flex; flex-direction: column; gap: 13px; margin-bottom: 28px; flex: 1; }
+    .price-features li {
+      display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem; color: var(--text-secondary);
+    }
+    .price-features li svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 3px; color: var(--accent); }
+    .addon-card { background: var(--navy-card); border: 1px dashed var(--navy-border); border-radius: var(--radius); padding: 24px; margin: 0 0 32px; }
+    .addon-card p { color: var(--text-secondary); margin-top: 8px; }
+    .addon-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; }
+    .addon-price { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.4rem; }
+    .pain-list { display: grid; gap: 14px; margin-top: 8px; }
+    .pain { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 600; color: var(--text-primary); border-left: 3px solid var(--accent); padding-left: 16px; }
+    .example-note { margin-top: 28px; color: var(--text-secondary); border-top: 1px solid var(--navy-border); padding-top: 24px; }
+    .custom-note {
+      text-align: center; color: var(--text-secondary); font-size: 0.95rem;
+      border-top: 1px solid var(--navy-border); padding-top: 32px;
+    }
+
+    /* STEPS */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .step-card { background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: var(--radius); padding: 28px 24px; }
+    .step-num {
+      font-family: var(--font-heading); font-size: 0.8rem; font-weight: 700; color: var(--accent);
+      letter-spacing: 0.08em; margin-bottom: 12px;
+    }
+    .step-card h3 { font-family: var(--font-heading); font-size: 1.05rem; margin-bottom: 8px; color: var(--text-primary); }
+    .step-card p { font-size: 0.9rem; color: var(--text-secondary); }
+
+    /* CASE STUDY */
+    .case-study { background: var(--navy-mid); }
+    .case-card {
+      background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: var(--radius);
+      padding: 36px; margin-bottom: 24px;
+    }
+    .case-card h3 { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 6px; color: var(--text-primary); }
+    .case-tag { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; display: block; }
+    .case-card p { color: var(--text-secondary); margin-bottom: 14px; font-size: 0.95rem; }
+    .case-card p:last-child { margin-bottom: 0; }
+    .case-card strong { color: var(--text-primary); }
+    .case-stats { display: flex; flex-wrap: wrap; gap: 32px; margin: 20px 0; }
+    .case-stat-num { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+    .case-stat-label { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* TESTIMONIAL */
+    .testimonial-card {
+      background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: var(--radius);
+      padding: 40px; position: relative; max-width: 720px;
+    }
+    .testimonial-quote-mark {
+      font-family: var(--font-heading); font-size: 3rem; line-height: 1; color: var(--accent);
+      display: block; margin-bottom: 8px;
+    }
+    .testimonial-card p { color: var(--text-secondary); margin-bottom: 14px; font-size: 0.98rem; }
+    .testimonial-card p:last-of-type { margin-bottom: 24px; }
+    .testimonial-attribution {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px;
+      padding-top: 18px; border-top: 1px solid var(--navy-border);
+    }
+    .testimonial-name { font-family: var(--font-heading); font-weight: 700; color: var(--text-primary); font-size: 0.98rem; }
+    .testimonial-attribution a { font-size: 0.9rem; }
+    .testimonial-role { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* TRUST */
+    .trust-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .trust-item { display: flex; gap: 14px; align-items: flex-start; }
+    .trust-item svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--accent); margin-top: 2px; }
+    .trust-item h4 { font-family: var(--font-heading); font-size: 0.98rem; margin-bottom: 4px; color: var(--text-primary); }
+    .trust-item p { font-size: 0.88rem; color: var(--text-secondary); }
+
+    /* CONTACT */
+    .contact { text-align: center; }
+    .contact-inner { max-width: 640px; margin: 0 auto; }
+    .contact-inner .section-title, .contact-inner .section-subtitle, .contact-inner .section-label { text-align: center; margin-left: auto; margin-right: auto; }
+
+    .cf { display: grid; gap: 14px; text-align: left; margin: 8px auto 20px; max-width: 520px; }
+    .cf label { display: grid; gap: 6px; font-size: 0.85rem; color: var(--text-secondary); font-weight: 500; }
+    .cf input, .cf select, .cf textarea { width: 100%; padding: 12px 14px; background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: 8px; color: var(--text-primary); font: inherit; font-size: 1rem; }
+    .cf input:focus, .cf select:focus, .cf textarea:focus { outline: none; border-color: var(--accent); }
+    .cf textarea { min-height: 110px; resize: vertical; }
+    .cf .btn { justify-content: center; width: 100%; cursor: pointer; }
+    .cf-status { font-size: 0.9rem; color: var(--accent); min-height: 1.2em; text-align: center; }
+    .cf-alt { font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+    .cf-alt a { color: var(--text-secondary); text-decoration: underline; }
+    .cf .hp { position: absolute; left: -5000px; }
+
+    footer { padding: 32px 0; border-top: 1px solid var(--navy-border); text-align: center; }
+    footer p { font-size: 0.8rem; color: var(--text-muted); }
+    footer a { color: var(--text-muted); }
+    footer a:hover { color: var(--accent); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* SERVICES REWRITE (Dec 2026) */
+    .price-card .price-tag { align-self: flex-start; }
+    .offer-outcome { color: var(--text-primary); font-size: 1rem; margin-bottom: 18px; }
+    .price-from { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); display: block; letter-spacing: 0.04em; text-transform: uppercase; }
+    .price-tbc { font-size: 1.4rem; color: var(--text-secondary); }
+    .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .cta-band { text-align: center; }
+    .cta-band .hero-ctas { justify-content: center; }
+    .cta-band .section-subtitle { margin-left: auto; margin-right: auto; margin-bottom: 32px; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 10px; font-size: 0.92rem; }
+    .tools-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; align-items: center; }
+    .tools-row span.tl { font-size: 0.8rem; color: var(--text-muted); margin-right: 6px; }
+    .tool-chip { font-size: 0.8rem; color: var(--text-secondary); border: 1px solid var(--navy-border); border-radius: 20px; padding: 4px 12px; }
+    .faq-list { display: grid; gap: 12px; max-width: 820px; }
+    .faq-list details { background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: var(--radius); padding: 18px 22px; }
+    .faq-list summary { cursor: pointer; font-family: var(--font-heading); font-weight: 600; color: var(--text-primary); font-size: 1.02rem; }
+    .faq-list details p { color: var(--text-secondary); margin-top: 10px; font-size: 0.95rem; }
+    .cs-card { background: var(--navy-card); border: 1px solid var(--navy-border); border-radius: var(--radius); padding: 36px; margin-bottom: 28px; }
+    .cs-card h2 { font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-primary); margin-bottom: 6px; line-height: 1.2; }
+    .cs-status { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: rgba(0,180,216,0.1); border: 1px solid rgba(0,180,216,0.25); border-radius: 20px; padding: 4px 12px; margin-bottom: 18px; }
+    .cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; margin: 10px 0 20px; }
+    .cs-grid h3 { font-family: var(--font-heading); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .cs-grid p { color: var(--text-secondary); font-size: 0.95rem; }
+    .cs-grid p strong { color: var(--text-primary); }
+    @media (max-width: 700px) { .cs-grid { grid-template-columns: 1fr; } .cs-card { padding: 26px 22px; } }
+    .cs-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; border-top: 1px solid var(--navy-border); padding-top: 18px; }
+    .cs-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cs-tags span { font-size: 0.78rem; color: var(--text-secondary); border: 1px solid var(--navy-border); border-radius: 20px; padding: 3px 11px; }
+    .cs-jump { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 8px; font-size: 0.9rem; }
+    .cta-band { text-align: center; }
+    .cta-band .hero-ctas { justify-content: center; }
+    .cta-band .section-subtitle { margin-left: auto; margin-right: auto; margin-bottom: 32px; }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#hero" class="nav-logo">RV<span>.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="services.html#contact">Contact</a></li>
+        <li><a href="services.html#contact">Book a free call &rarr;</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-content">
+        <p class="hero-eyebrow" style="display:inline-flex;align-items:center;gap:12px;font-size:0.82rem;font-weight:500;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:26px;">
+          Work
+        </p>
+        <h1>Case studies, <span class="accent">described honestly</span>.</h1>
+        <p class="lede">
+          Each project below follows the same format: the problem, what I built, the result, and its
+          real status. Some are my own projects and some were unpaid, and each one says which.
+        </p>
+        <div class="cs-jump">
+          <a href="#youtube">YouTube analytics pipeline</a>
+          <a href="#forecourt">Forecourt Scout</a>
+          <a href="#instagram">Instagram audit pipeline</a>
+          <a href="#veldsentry">VeldSentry</a>
+          <a href="#property">Overberg Property Analyzer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+
+      <article class="cs-card reveal" id="youtube">
+        <span class="cs-status">My own project &middot; running since May 2026</span>
+        <h2>YouTube analytics pipeline</h2>
+        <div class="cs-grid">
+          <div><h3>The problem</h3><p>Keeping a long-term history of channel numbers in one place meant exporting them and copying them into a spreadsheet by hand.</p></div>
+          <div><h3>What I built</h3><p>A pipeline on Google Cloud that loads channel data into BigQuery, models it with dbt and feeds a Looker Studio dashboard that updates itself.</p></div>
+          <div><h3>The result</h3><p><strong>Running since May 2026 for about $5 to $8 a month.</strong> No manual copying, and the history keeps building on its own.</p></div>
+          <div><h3>What it means for you</h3><p>The same setup works for sales, bookings or ad spend: your numbers in one place, without paying for expensive software.</p></div>
+        </div>
+        <div class="cs-foot">
+          <div class="cs-tags"><span>Google Cloud</span><span>BigQuery</span><span>dbt</span><span>Looker Studio</span></div>
+          <a href="services.html#services">Similar service: data pipeline from $75 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="cs-card reveal" id="forecourt">
+        <span class="cs-status">Pro bono &middot; not adopted &middot; open source</span>
+        <h2>Forecourt Scout: petrol station site screening</h2>
+        <div class="cs-grid">
+          <div><h3>The problem</h3><p>A prospective client wanted to know whether an address was a good site for a petrol station, before paying for traffic surveys or market studies.</p></div>
+          <div><h3>What I built</h3><p>A tool that scores any address from 0 to 100 on six weighted factors, such as road type, competition and demographics, using only open data from OpenStreetMap and the Stats SA Census 2022.</p></div>
+          <div><h3>The result</h3><p>A first screen in minutes. I built it pro bono and it wasn't adopted, so the tool and method are now open source.</p></div>
+          <div><h3>What it means for you</h3><p>Free public data can answer a business question quickly, before you spend money on a full study.</p></div>
+        </div>
+        <div class="cs-foot">
+          <div class="cs-tags"><span>Python</span><span>GeoPandas</span><span>OpenStreetMap</span><span>Streamlit</span></div>
+          <a href="https://github.com/Rpvermaak/fuel-viability-predictor" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </div>
+      </article>
+
+      <article class="cs-card reveal" id="instagram">
+        <span class="cs-status">First client &middot; unpaid &middot; anonymized</span>
+        <h2>Instagram audit pipeline</h2>
+        <div class="cs-grid">
+          <div><h3>The problem</h3><p>A travel and lifestyle creator's engagement had dropped, and they thought dropping hashtags was the cause.</p></div>
+          <div><h3>What I built</h3><p>A pipeline that pulls posts, insights and comments through the Instagram Graph API, then tests each possible explanation with statistics instead of reading it off a chart.</p></div>
+          <div><h3>The result</h3><p>Hashtags and posting volume were both ruled out. <strong>The real cause:</strong> carousels had fallen from about a third of posts to under 10%, and they turned reach into engagement several times better than video.</p></div>
+          <div><h3>What it means for you</h3><p>One clear fix, backed by the data, instead of guessing.</p></div>
+        </div>
+        <div class="cs-foot">
+          <div class="cs-tags"><span>Python</span><span>Instagram Graph API</span><span>Statistical testing</span><span>Sentiment analysis</span></div>
+          <a href="creators.html#case-study">Read the full case study &rarr;</a>
+        </div>
+      </article>
+
+      <article class="cs-card reveal" id="veldsentry">
+        <span class="cs-status">Self-built prototype &middot; not used by a client</span>
+        <h2>VeldSentry: crop health monitoring</h2>
+        <div class="cs-grid">
+          <div><h3>The problem</h3><p>A potato farm in Limpopo's Soutpansberg region lost a complete crop in 2024. Could a farm get an early warning next time?</p></div>
+          <div><h3>What I built</h3><p>A pipeline that tracks crop health across 50 fields every day, combining Sentinel-2 satellite imagery, NASA POWER weather data and modelled soil moisture, with a Streamlit dashboard and SMS alerts.</p></div>
+          <div><h3>The result</h3><p>Three years of satellite data pointed to the microclimate difference behind the crop failure. Built on the farm's real data as my own prototype.</p></div>
+          <div><h3>What it means for you</h3><p>Data from several messy sources, combined into one view and an alert you can act on.</p></div>
+        </div>
+        <div class="cs-foot">
+          <div class="cs-tags"><span>Python</span><span>Google Earth Engine</span><span>Streamlit</span><span>Sentinel-2</span></div>
+          <a href="https://github.com/Rpvermaak/sifra-potato-yield-analysis" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </div>
+      </article>
+
+      <article class="cs-card reveal" id="property">
+        <span class="cs-status">My own project</span>
+        <h2>Overberg Property Analyzer</h2>
+        <div class="cs-grid">
+          <div><h3>The problem</h3><p>Property listings in the Overberg region are scattered and messy, which makes a fair asking price hard to judge.</p></div>
+          <div><h3>What I built</h3><p>A scraper that collected 685 live listings, cleaned them and pulled the size out of the listing text, plus a pricing model served as a Streamlit app.</p></div>
+          <div><h3>The result</h3><p>A clean, analysis-ready dataset from raw web data, and instant price estimates from a model that explains about 45% of the price differences (R&sup2; = 0.45).</p></div>
+          <div><h3>What it means for you</h3><p>Data stuck on websites or in free text can be turned into a table you can actually use.</p></div>
+        </div>
+        <div class="cs-foot">
+          <div class="cs-tags"><span>Python</span><span>Apify</span><span>Scikit-learn</span><span>Streamlit</span></div>
+          <a href="https://github.com/Rpvermaak/overstrand-property-analyzer" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </div>
+      </article>
+
+      <p class="custom-note reveal">Older and course projects are in the <a href="cv.html#archive">full background and CV</a>.</p>
+    </div>
+  </section>
+
+  <section class="section cta-band" style="background:var(--navy-mid);">
+    <div class="container">
+      <p class="section-label reveal">Want something similar?</p>
+      <h2 class="section-title reveal">Let's talk about your numbers</h2>
+      <p class="section-subtitle reveal">Book a free 20-minute call, or order a fixed-price package on Upwork.</p>
+      <div class="hero-ctas reveal">
+        <a href="services.html#contact" class="btn btn-primary">Book a free 20-minute call</a>
+        <a href="#UPWORK-LINK-NEEDED" target="_blank" rel="noopener" class="btn btn-outline">Hire me on Upwork</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>
+        <a href="index.html#hero">Ruben Vermaak</a>
+        &copy; <span id="year"></span>
+        &nbsp;&middot;&nbsp; <a href="services.html">Services</a>
+        &nbsp;&middot;&nbsp; <a href="creators.html">For creators</a>
+        &nbsp;&middot;&nbsp; <a href="#UPWORK-LINK-NEEDED" target="_blank" rel="noopener">Upwork</a>
+        &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/ruben-vermaak-data" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    const navToggle  = document.getElementById('navToggle');
+    const navLinksEl = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinksEl.classList.toggle('open');
+      navToggle.classList.toggle('open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+    navLinksEl.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinksEl.classList.remove('open');
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const siblings = Array.from(entry.target.parentElement.querySelectorAll('.reveal:not(.visible)'));
+        const delay = siblings.indexOf(entry.target) * 80;
+        setTimeout(() => entry.target.classList.add('visible'), Math.max(delay, 0));
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+</html>
